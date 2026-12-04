@@ -9,9 +9,9 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from env_check import cpu_model
+from python_lecture.env_check import cpu_model
 
-RESULTS = Path(__file__).resolve().parent.parent / "results"
+RESULTS = Path(__file__).resolve().parents[3] / "results"
 
 
 def machine_info() -> dict:
