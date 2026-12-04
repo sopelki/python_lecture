@@ -1,9 +1,0 @@
-numpy>=2.1
-numba>=0.61
-cython>=3.0
-llvmlite
-jupyterlab>=4
-ipykernel
-nbconvert
-jupytext
-matplotlib

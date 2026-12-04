@@ -1,13 +1,17 @@
 [project]
 name = "python-lecture"
 version = "0.1.0"
-description = "Add your description here"
+description = "Лекция об оптимизации Python кода (не только Python)"
 readme = "README.md"
 authors = [
-    { name = "yrslv", email = "aroslavzaharov89@gmail.com" }
+    { name = "yrslv" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "cython>=3.3.2",
+    "numba>=0.68.1",
+    "numpy>=2.5.5",
+]
 
 [project.scripts]
 python-lecture = "python_lecture:main"
@@ -15,3 +19,12 @@ python-lecture = "python_lecture:main"
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.7",
+    "jupytext>=1.19.7",
+    "matplotlib>=3.11.2",
+    "nbconvert>=7.17.2",
+]

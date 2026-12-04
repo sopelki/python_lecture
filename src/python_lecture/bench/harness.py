@@ -11,8 +11,8 @@ from pathlib import Path
 
 from python_lecture.env_check import cpu_model
 
-RESULTS = Path(__file__).resolve().parents[3] / "results"
-
+ROOT = Path(__file__).resolve().parents[3]
+RESULTS = ROOT / "results"
 
 def machine_info() -> dict:
     return {
