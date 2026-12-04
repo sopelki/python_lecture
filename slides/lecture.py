@@ -12,15 +12,12 @@
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # # Почему Python медленный
-# Интерпретатор, объекты, динамическая типизация
+# Проверка конвейера слайдов
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # ## Окружение
 
-# %%
-import subprocess, sys
-print(subprocess.run([sys.executable, "bench/env_check.py"],
-                     capture_output=True, text=True).stdout)
+# %% slideshow={"slide_type": "fragment"}
+from python_lecture.bench.harness import machine_info
 
-# %% [markdown] slideshow={"slide_type": "notes"}
-# Здесь вывод env_check, снятый на ноутбуке. Если запускается на месте, это займёт секунду.
+machine_info()
