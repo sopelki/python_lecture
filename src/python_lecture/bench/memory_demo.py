@@ -40,7 +40,7 @@ def main() -> None:
     args = parser.parse_args()
 
     # Лимит считаем от уже занятой памяти, чтобы импорт numpy не съедал бюджет
-    limit = vm_size() + int(args.limit_gb * 1024**3)
+    limit = vm_size() + int(args.limit_gb * 1024 ** 3)
     resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
 
     fn = VARIANTS[args.variant]
