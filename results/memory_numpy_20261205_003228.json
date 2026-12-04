@@ -1,0 +1,16 @@
+{
+  "timestamp": "20261205_003228",
+  "machine": {
+    "python": "3.13.15",
+    "implementation": "CPython",
+    "os": "Linux-7.3.7-2-cachyos-x86_64-with-glibc2.44",
+    "cpu": "AMD Ryzen 7 5800X3D 8-Core Processor",
+    "cpus": 16
+  },
+  "variant": "numpy",
+  "n": 10000000,
+  "limit_gb": 4.0,
+  "status": "ok",
+  "pi": 3.141304,
+  "elapsed": 0.10133852799845045
+}
