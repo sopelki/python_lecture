@@ -9,7 +9,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from ..env_check import cpu_model  # noqa: E402
+from env_check import cpu_model
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 
@@ -25,9 +25,10 @@ def machine_info() -> dict:
 
 
 def measure(fn, *args, repeat: int = 5, warmup: int = 1):
-    """Прогрев, затем `repeat` замеров. Возвращает (статистика, результат последнего вызова).
+    """
+    Прогрев, затем `repeat` замеров. Возвращает (статистика, результат последнего вызова).
 
-    Для тяжёлых функций ставьте warmup=0 и repeat=1-3.
+    Для тяжёлых функций поставить warmup=0 и repeat=1-3.
     """
     for _ in range(warmup):
         fn(*args)
