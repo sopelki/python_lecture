@@ -74,3 +74,78 @@ for variant in ["numpy", "chunked"]:
         print(f"{variant:8} N={r['n']:>13,}  лимит {r['limit_gb']} ГБ  →  {r['status']}")
     except FileNotFoundError:
         print(f"{variant:8} результат не найден, запустите memory_demo")
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Почему Python медленный
+# Три причины, которые видны в любой операции:
+# 1. **Интерпретация**: каждая инструкция проходит через цикл интерпретатора
+# 2. **Всё объект**: число — это структура в куче, а не машинное слово
+# 3. **Динамическая типизация**: типы проверяются во время выполнения
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Один `+` — это несколько шагов
+# Посмотрим байт-код функции из двух аргументов:
+
+# %% slideshow={"slide_type": "fragment"}
+import dis
+
+
+def add(a, b):
+    return a + b
+
+
+dis.dis(add)
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Загрузить `a`, загрузить `b`, выполнить сложение, вернуть результат.
+# Сложение не "одна инструкция процессора": внутри проверяются типы операндов,
+# и для `int` вызывается отдельная функция.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Всё объект
+# Число в Python — это объект с заголовком, счётчиком ссылок и значением.
+# Сравним список и массив из одного миллиона целых:
+
+# %% slideshow={"slide_type": "fragment"}
+import array
+import sys
+
+n = 10 ** 6
+lst = list(range(n))
+arr = array.array("q", range(n))
+
+ptrs_mb = sys.getsizeof(lst) / 1e6
+objs_mb = sum(sys.getsizeof(x) for x in lst) / 1e6
+arr_mb = sys.getsizeof(arr) / 1e6
+
+print(f"list:  указатели {ptrs_mb:.1f} МБ + сами int {objs_mb:.1f} МБ = {ptrs_mb + objs_mb:.1f} МБ")
+print(f"array: {arr_mb:.1f} МБ")
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Каждый элемент списка — отдельный объект в куче. Цикл по списку — это
+# разыменование указателя и проверка типа на каждой итерации.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Динамическая типизация
+# Тип привязан к значению, а не к имени:
+
+# %% slideshow={"slide_type": "fragment"}
+x = 1
+print(type(x).__name__)
+x = "строка"
+print(type(x).__name__)
+x = 1.5
+print(type(x).__name__)
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Компилятору не на что опереться: в `a + b` тип `a` заранее неизвестен.
+# Поэтому операция выбирается на каждом шаге, во время выполнения.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Что уже делают современные версии
+# - **Python 3.11+**: адаптивный интерпретатор специализирует часто выполняемый байт-код,
+#   если типы стабильны. Это ускорение, но не компиляция в машинный код.
+# - **Python 3.13**: экспериментальный JIT, по умолчанию выключен.
+#
+# Эти изменения сокращают разрыв, но не отменяют перечисленное выше.
+# Дальше посмотрим, что дают сторонние инструменты.
