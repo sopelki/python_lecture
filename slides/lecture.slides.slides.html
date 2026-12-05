@@ -10,7 +10,7 @@
   mermaid.initialize({ startOnLoad: true });
 </script>
 <!-- General and theme style sheets -->
-<link href="reveal.js/dist/reveal.css" rel="stylesheet"/>
+<link href="https://unpkg.com/reveal.js@4.0.2/dist/reveal.css" rel="stylesheet"/>
 <!-- If the query includes 'print-pdf', include the PDF print sheet -->
 <script>
 if( window.location.search.match( /print-pdf/gi ) ) {
@@ -7429,34 +7429,56 @@ main {
     init_mathjax();
     </script>
 <!-- End of mathjax configuration --><!-- Reveal Theme -->
-<link href="reveal.js/dist/theme/simple.css" id="theme" rel="stylesheet"/>
+<link href="https://unpkg.com/reveal.js@4.0.2/dist/theme/simple.css" id="theme" rel="stylesheet"/>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
 <div class="reveal">
 <div class="slides"><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c2c61e3d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ab8edbb9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-Python-%D0%BC%D0%B5%D0%B4%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9">Почему Python медленный<a class="anchor-link" href="#%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-Python-%D0%BC%D0%B5%D0%B4%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9">¶</a></h1><p>Проверка конвейера слайдов</p>
+<h1 id="%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-Python-%D0%BC%D0%B5%D0%B4%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9">Почему Python медленный<a class="anchor-link" href="#%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-Python-%D0%BC%D0%B5%D0%B4%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9">¶</a></h1><h2 id="%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D1%8F%D0%B5%D0%BC-Python:-%D0%BE%D1%82-%D1%86%D0%B8%D0%BA%D0%BB%D0%B0-%D0%B4%D0%BE-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B8%D0%BB%D1%8F%D1%86%D0%B8%D0%B8">Ускоряем Python: от цикла до компиляции<a class="anchor-link" href="#%D0%A3%D1%81%D0%BA%D0%BE%D1%80%D1%8F%D0%B5%D0%BC-Python:-%D0%BE%D1%82-%D1%86%D0%B8%D0%BA%D0%BB%D0%B0-%D0%B4%D0%BE-%D0%BA%D0%BE%D0%BC%D0%BF%D0%B8%D0%BB%D1%8F%D1%86%D0%B8%D0%B8">¶</a></h2>
 </div>
 </div>
 </div>
 </div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be50fbca">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=42970f26">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%D0%9E%D0%BA%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5">Окружение<a class="anchor-link" href="#%D0%9E%D0%BA%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5">¶</a></h2>
+<h2 id="%D0%9F%D0%BB%D0%B0%D0%BD-%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%B8">План лекции<a class="anchor-link" href="#%D0%9F%D0%BB%D0%B0%D0%BD-%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%B8">¶</a></h2><ol>
+<li>Почему Python медленный</li>
+<li>Монте-Карло: от цикла до NumPy и чанков</li>
+<li>Простые числа и Numba</li>
+<li>Cython</li>
+<li>Mojo</li>
+<li>Итоги</li>
+</ol>
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=070beab9">
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f0f83586">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%D0%A1%D1%82%D0%B5%D0%BD%D0%B4">Стенд<a class="anchor-link" href="#%D0%A1%D1%82%D0%B5%D0%BD%D0%B4">¶</a></h2><ul>
+<li>CPython 3.13, AMD Ryzen 7 5800X3D, Linux</li>
+<li>governor <code>performance</code></li>
+<li>медиана нескольких прогонов, тяжёлые замеры выполнены заранее</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c5b6c82d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7473,19 +7495,43 @@ main {
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=de76e48f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6e428d53">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0:-%D0%BE%D1%86%D0%B5%D0%BD%D0%B8%D1%82%D1%8C-%CF%80">Задача: оценить π<a class="anchor-link" href="#%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0:-%D0%BE%D1%86%D0%B5%D0%BD%D0%B8%D1%82%D1%8C-%CF%80">¶</a></h2><p>Бросаем точки в квадрат $[0,1]^2$. Доля попаданий в четверть круга ≈ $\pi/4$.</p>
+<h2 id="%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0:-%D0%BE%D1%86%D0%B5%D0%BD%D0%B8%D1%82%D1%8C-%CF%80">Задача: оценить π<a class="anchor-link" href="#%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0:-%D0%BE%D1%86%D0%B5%D0%BD%D0%B8%D1%82%D1%8C-%CF%80">¶</a></h2><p>Бросаем точки в квадрат $[0,1]^2$. Доля попаданий в четверть круга радиуса 1 ≈ $\pi/4$.</p>
 <p>$$\pi \approx \frac{4 \cdot \text{попаданий}}{N}$$</p>
 </div>
 </div>
 </div>
 </div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=561d9d25">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a7231352">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%D0%A2%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C-%D0%B8-%D0%BA%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE-%D1%82%D0%BE%D1%87%D0%B5%D0%BA">Точность и количество точек<a class="anchor-link" href="#%D0%A2%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C-%D0%B8-%D0%BA%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE-%D1%82%D0%BE%D1%87%D0%B5%D0%BA">¶</a></h2><p>Ошибка убывает как $1/\sqrt{N}$.
+Чтобы уменьшить её в 10 раз, нужно в 100 раз больше точек.</p>
+</div>
+</div>
+</div>
+</div><aside class="notes">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fec1c6dc">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Отсюда вывод: N приходится брать большим, поэтому скорость цикла важна.</p>
+</div>
+</div>
+</div>
+</div>
+</aside></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5aa0f0f3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7495,7 +7541,7 @@ main {
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a748c5cc">
+</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=260a2189">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7516,19 +7562,29 @@ main {
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a40170a2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0b3ae431">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-numpy-%D0%BF%D0%B0%D0%B4%D0%B0%D0%B5%D1%82">Почему <code>numpy</code> падает<a class="anchor-link" href="#%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-numpy-%D0%BF%D0%B0%D0%B4%D0%B0%D0%B5%D1%82">¶</a></h2><p>При $N = 10^8$ массив <code>float64</code> занимает 800 МБ.
-В <code>pi_numpy</code> одновременно живут <code>x</code>, <code>y</code>, <code>x*x</code>, <code>y*y</code> и сумма, то есть около 4 ГБ.</p>
-<p>Блок <code>chunked</code> держит только кусок фиксированного размера, поэтому память не зависит от $N$.</p>
+<h2 id="%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-NumPy-%D0%BF%D0%B0%D0%B4%D0%B0%D0%B5%D1%82">Почему NumPy падает<a class="anchor-link" href="#%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-NumPy-%D0%BF%D0%B0%D0%B4%D0%B0%D0%B5%D1%82">¶</a></h2><p>При $N = 10^8$ каждый массив <code>float64</code> занимает 800 МБ.</p>
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=226561b7">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2d8155c0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>В <code>pi_numpy</code> одновременно живут <code>x</code>, <code>y</code>, <code>x*x</code>, <code>y*y</code> и их сумма: около 4 ГБ.
+Блок <code>chunked</code> держит только кусок фиксированного размера, поэтому память не зависит от $N$.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b6a7cc39">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7560,8 +7616,8 @@ require(
       waitSeconds: 15
     },
     [
-      "reveal.js/dist/reveal.js",
-      "reveal.js/plugin/notes/notes.js"
+      "https://unpkg.com/reveal.js@4.0.2/dist/reveal.js",
+      "https://unpkg.com/reveal.js@4.0.2/plugin/notes/notes.js"
     ],
 
     function(Reveal, RevealNotes){
