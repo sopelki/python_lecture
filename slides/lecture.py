@@ -68,12 +68,14 @@ for r in data["rows"]:
 # Блок `chunked` держит только кусок фиксированного размера, поэтому память не зависит от $N$.
 
 # %% slideshow={"slide_type": "fragment"}
+from python_lecture.bench.harness import load_latest
+
 for variant in ["numpy", "chunked"]:
     try:
         r = load_latest(f"memory_{variant}")
         print(f"{variant:8} N={r['n']:>13,}  лимит {r['limit_gb']} ГБ  →  {r['status']}")
     except FileNotFoundError:
-        print(f"{variant:8} результат не найден, запустите memory_demo")
+        print(f"{variant:8} результат не найден, надо запустить memory_demo")
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # ## Почему Python медленный
