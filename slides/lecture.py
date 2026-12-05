@@ -40,6 +40,16 @@ machine_info()
 # ## Результаты замеров
 # Замерено заранее на ноутбуке, данные из `results/`.
 
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Что получилось при N = 10⁸
+# - наивный цикл: 8.2 с
+# - `sum` с генератором: 12.6 с. **Медленнее цикла**: синтаскиеческий сахар не ускоряет
+# - NumPy: 1.6 с, ×5 к циклу
+# - NumPy по чанкам: 0.45 с, ×18 к циклу
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Чанки помогают не только памяти: массивы по 8 МБ помещаются в кеш процессора.
+
 # %% slideshow={"slide_type": "fragment"}
 from python_lecture.bench.harness import load_latest
 

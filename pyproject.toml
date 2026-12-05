@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "cython>=3.3.2",
+    "notebook>=6.5.4",
     "numba>=0.68.1",
     "numpy>=2.5.5",
 ]
@@ -23,7 +24,8 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
-    "jupyterlab>=4.6.7",
+    "jupyterlab>=4",
+    "jupyterlab-rise>=0.43.1",
     "jupytext>=1.19.7",
     "matplotlib>=3.11.2",
     "nbconvert>=7.17.2",
