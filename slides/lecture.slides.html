@@ -10,7 +10,7 @@
   mermaid.initialize({ startOnLoad: true });
 </script>
 <!-- General and theme style sheets -->
-<link href="https://unpkg.com/reveal.js@4.0.2/dist/reveal.css" rel="stylesheet"/>
+<link href="reveal.js/dist/reveal.css" rel="stylesheet"/>
 <!-- If the query includes 'print-pdf', include the PDF print sheet -->
 <script>
 if( window.location.search.match( /print-pdf/gi ) ) {
@@ -7429,13 +7429,13 @@ main {
     init_mathjax();
     </script>
 <!-- End of mathjax configuration --><!-- Reveal Theme -->
-<link href="https://unpkg.com/reveal.js@4.0.2/dist/theme/simple.css" id="theme" rel="stylesheet"/>
+<link href="reveal.js/dist/theme/simple.css" id="theme" rel="stylesheet"/>
 </head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
 <div class="reveal">
 <div class="slides"><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4c104726">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c2c61e3d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7446,7 +7446,7 @@ main {
 </div>
 </div>
 </div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e95132a0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be50fbca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7456,7 +7456,7 @@ main {
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e6092d13">
+</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=070beab9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7467,6 +7467,81 @@ main {
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">python_lecture.bench.harness</span><span class="w"> </span><span class="kn">import</span> <span class="n">machine_info</span>
 
 <span class="n">machine_info</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=de76e48f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0:-%D0%BE%D1%86%D0%B5%D0%BD%D0%B8%D1%82%D1%8C-%CF%80">Задача: оценить π<a class="anchor-link" href="#%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0:-%D0%BE%D1%86%D0%B5%D0%BD%D0%B8%D1%82%D1%8C-%CF%80">¶</a></h2><p>Бросаем точки в квадрат $[0,1]^2$. Доля попаданий в четверть круга ≈ $\pi/4$.</p>
+<p>$$\pi \approx \frac{4 \cdot \text{попаданий}}{N}$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=561d9d25">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%D0%A0%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D1%8B-%D0%B7%D0%B0%D0%BC%D0%B5%D1%80%D0%BE%D0%B2">Результаты замеров<a class="anchor-link" href="#%D0%A0%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D1%8B-%D0%B7%D0%B0%D0%BC%D0%B5%D1%80%D0%BE%D0%B2">¶</a></h2><p>Замерено заранее на ноутбуке, данные из <code>results/</code>.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a748c5cc">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">python_lecture.bench.harness</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_latest</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">load_latest</span><span class="p">(</span><span class="s2">"montecarlo"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'вариант'</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}{</span><span class="s1">'N'</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}{</span><span class="s1">'медиана, с'</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}{</span><span class="s1">'статус'</span><span class="si">:</span><span class="s2">&gt;14</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">]:</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'median'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ok"</span> <span class="k">else</span> <span class="s2">"—"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'variant'</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}{</span><span class="n">r</span><span class="p">[</span><span class="s1">'n'</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;12,</span><span class="si">}{</span><span class="n">t</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}{</span><span class="n">r</span><span class="p">[</span><span class="s1">'status'</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;14</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a40170a2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-numpy-%D0%BF%D0%B0%D0%B4%D0%B0%D0%B5%D1%82">Почему <code>numpy</code> падает<a class="anchor-link" href="#%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-numpy-%D0%BF%D0%B0%D0%B4%D0%B0%D0%B5%D1%82">¶</a></h2><p>При $N = 10^8$ массив <code>float64</code> занимает 800 МБ.
+В <code>pi_numpy</code> одновременно живут <code>x</code>, <code>y</code>, <code>x*x</code>, <code>y*y</code> и сумма, то есть около 4 ГБ.</p>
+<p>Блок <code>chunked</code> держит только кусок фиксированного размера, поэтому память не зависит от $N$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=226561b7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">variant</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"numpy"</span><span class="p">,</span> <span class="s2">"chunked"</span><span class="p">]:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">load_latest</span><span class="p">(</span><span class="sa">f</span><span class="s2">"memory_</span><span class="si">{</span><span class="n">variant</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">variant</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> N=</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'n'</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;13,</span><span class="si">}</span><span class="s2">  лимит </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'limit_gb'</span><span class="p">]</span><span class="si">}</span><span class="s2"> ГБ  →  </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'status'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">variant</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> результат не найден, запустите memory_demo"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7485,8 +7560,8 @@ require(
       waitSeconds: 15
     },
     [
-      "https://unpkg.com/reveal.js@4.0.2/dist/reveal.js",
-      "https://unpkg.com/reveal.js@4.0.2/plugin/notes/notes.js"
+      "reveal.js/dist/reveal.js",
+      "reveal.js/plugin/notes/notes.js"
     ],
 
     function(Reveal, RevealNotes){
