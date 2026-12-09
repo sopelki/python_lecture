@@ -60,7 +60,10 @@ def main() -> None:
             row = run_one(name, fn, n)
             rows.append(row)
             if row["status"] == "ok":
-                print(f"{row['median']:.3f} с, pi={row['pi']:.5f}, correct={row['correct']}")
+                print(
+                    f"{row['median']:.3f} с, pi={row['pi']:.5f}, correct="
+                    f"{row['correct']}",
+                )
             else:
                 print(row["status"])
 

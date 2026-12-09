@@ -32,7 +32,7 @@ def vm_size() -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--variant", choices=sorted(VARIANTS), required=True)
     parser.add_argument("--n", type=int, required=True)
@@ -53,7 +53,10 @@ def main() -> None:
         status = "MemoryError"
     elapsed = time.perf_counter() - t0
 
-    print(f"{args.variant}, N={args.n:,}, лимит {args.limit_gb} ГБ: {status} за {elapsed:.2f} с")
+    print(
+        f"{args.variant}, N={args.n:,}, лимит {args.limit_gb} ГБ: {status} за "
+        f"{elapsed:.2f} с",
+    )
     save(
         f"memory_{args.variant}",
         {

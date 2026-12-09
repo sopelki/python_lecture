@@ -28,7 +28,8 @@ def machine_info() -> dict:
 
 def measure(fn, *args, repeat: int = 5, warmup: int = 1):
     """
-    Прогрев, затем `repeat` замеров. Возвращает (статистика, результат последнего вызова).
+    Прогрев, затем `repeat` замеров. Возвращает (статистика, результат последнего
+    вызова).
 
     Для тяжёлых функций поставить warmup=0 и repeat=1-3.
     """
@@ -75,11 +76,14 @@ def load_latest(name: str) -> dict:
     """
     Последний сохранённый результат с префиксом name.
 
-    В имени файла стоит дата в формате YYYYMMDD_HHMMSS, поэтому сортировка по имени совпадает с сортировкой по времени.
+    В имени файла стоит дата в формате YYYYMMDD_HHMMSS, поэтому сортировка по имени
+    совпадает с сортировкой по времени.
     """
     files = sorted(RESULTS.glob(f"{name}_*.json"))
     if not files:
-        raise FileNotFoundError(f"нет {name}_*.json в {RESULTS}, сначала запустите бенчмарк")
+        raise FileNotFoundError(
+            f"нет {name}_*.json в {RESULTS}, сначала запустите бенчмарк",
+        )
     return json.loads(files[-1].read_text(encoding="utf-8"))
 
 

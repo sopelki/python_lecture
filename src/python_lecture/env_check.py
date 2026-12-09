@@ -41,7 +41,9 @@ def numba_smoke_test() -> str:
 
 
 if __name__ == "__main__":
-    print(f"Python:    {platform.python_version()} ({platform.python_implementation()})")
+    print(
+        f"Python:    {platform.python_version()} ({platform.python_implementation()})",
+    )
     print(f"Executable:{sys.executable}")
     print(f"OS:        {platform.platform()}")
     print(f"CPU:       {cpu_model()} (логических ядер: {os.cpu_count()})")

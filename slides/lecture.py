@@ -24,7 +24,8 @@ machine_info()
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # ## Задача: оценить π
-# Бросаем точки в квадрат $[0,1]^2$. Доля попаданий в четверть круга радиуса 1 ≈ $\pi/4$.
+# Бросаем точки в квадрат $[0,1]^2$. Доля попаданий в четверть круга радиуса 1 ≈
+# $\pi/4$.
 #
 # $$\pi \approx \frac{4 \cdot \text{попаданий}}{N}$$
 
@@ -61,22 +62,24 @@ for r in data["rows"]:
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # ## Почему NumPy падает
-# При $N = 10^8$ каждый массив `float64` занимает 800 МБ.
+# Пик памяти `pi_numpy` ≈ 32 байта на точку: четыре массива `float64` (`x`, `y`,
+# `x*x`, `y*y`).
+# При $N = 10^8$ это ≈ 3.2 ГБ, при $N = 2 \cdot 10^8$ ≈ 6.4 ГБ.
 
 # %% [markdown] slideshow={"slide_type": "fragment"}
-# В `pi_numpy` одновременно живут `x`, `y`, `x*x`, `y*y` и их сумма: около 4 ГБ.
-# Блок `chunked` держит только кусок фиксированного размера, поэтому память не зависит от $N$.
+# Блок `chunked` держит куски по $10^6$ точек, около 32 МБ, и память не зависит от $N$.
 
 # %% slideshow={"slide_type": "fragment"}
-from python_lecture.bench.harness import load_latest
+import json
+from python_lecture.bench.harness import RESULTS
 
-for variant in ["numpy", "chunked"]:
-    try:
-        r = load_latest(f"memory_{variant}")
-        print(f"{variant:8} N={r['n']:>13,}  лимит {r['limit_gb']} ГБ  →  {r['status']}")
-    except FileNotFoundError:
-        print(f"{variant:8} результат не найден, надо запустить memory_demo")
+runs = [json.loads(p.read_text(encoding="utf-8"))
+    for p in sorted(RESULTS.glob("memory_*.json"))]
 
+print(f"{'вариант':<9}{'N':>13}{'лимит, ГБ':>11}{'статус':>14}{'время, с':>10}")
+for r in runs:
+    t = f"{r['elapsed']:.2f}" if r["status"] == "ok" else "—"
+    print(f"{r['variant']:<9}{r['n']:>13,}{r['limit_gb']:>11}{r['status']:>14}{t:>10}")
 # %% [markdown] slideshow={"slide_type": "slide"}
 # ## Почему Python медленный
 # Три причины, которые видны в любой операции:
@@ -120,7 +123,10 @@ ptrs_mb = sys.getsizeof(lst) / 1e6
 objs_mb = sum(sys.getsizeof(x) for x in lst) / 1e6
 arr_mb = sys.getsizeof(arr) / 1e6
 
-print(f"list:  указатели {ptrs_mb:.1f} МБ + сами int {objs_mb:.1f} МБ = {ptrs_mb + objs_mb:.1f} МБ")
+print(
+    f"list:  указатели {ptrs_mb:.1f} МБ + сами int {objs_mb:.1f} МБ = "
+    f"{ptrs_mb + objs_mb:.1f} МБ",
+)
 print(f"array: {arr_mb:.1f} МБ")
 
 # %% [markdown] slideshow={"slide_type": "fragment"}
@@ -145,7 +151,8 @@ print(type(x).__name__)
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # ## Что уже делают современные версии
-# - **Python 3.11+**: адаптивный интерпретатор специализирует часто выполняемый байт-код,
+# - **Python 3.11+**: адаптивный интерпретатор специализирует часто выполняемый
+# байт-код,
 #   если типы стабильны. Это ускорение, но не компиляция в машинный код.
 # - **Python 3.13**: экспериментальный JIT, по умолчанию выключен.
 #
