@@ -1,4 +1,4 @@
-.PHONY: kernel notebook slides serve present
+.PHONY: kernel notebook slides serve present cython cython-annotate
 
 kernel:
 	uv run python -m ipykernel install --user --name lecture-py313 --display-name "Python 3.13 (lecture)"
@@ -15,3 +15,9 @@ serve: notebook
 
 present: notebook
 	uv run jupyter lab slides/lecture.ipynb
+
+cython:
+	uv run cythonize -i src/python_lecture/kernels/primes_cy_plain.pyx src/python_lecture/kernels/primes_cy_typed.pyx
+
+cython-annotate:
+	uv run cython -a src/python_lecture/kernels/primes_cy_plain.pyx src/python_lecture/kernels/primes_cy_typed.pyx

@@ -320,6 +320,114 @@ print_table(data["rows"])
 # - другой алгоритм на Python: `trial_python` → `sieve_python`, **≈ ×5500**
 # - Numba поверх решета: `sieve_python` → `sieve_numba`, **≈ ×1.6**
 
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Cython
+# Язык, близкий к Python, с возможностью задать C-типы.
+# Код транслируется в C, C компилируется в расширение, которое импортируется как модуль.
+#
+# ```text
+# primes_cy_plain.pyx → cython → .c → gcc → .so → import
+# ```
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# В отличие от Numba, компиляция происходит заранее, при сборке.
+# При импорте уже готовый машинный код. Цена: нужен C-компилятор и шаг сборки.
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Cython используется в экосистеме Python: например, часть внутренних структур pandas
+# (хеш-таблицы, группировки) написана на нём.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Cython без C-типов
+# Тот же алгоритм, что `count_trial`. Файл почти совпадает с обычным Python.
+
+# %% slideshow={"slide_type": "fragment"}
+from pathlib import Path
+
+from python_lecture import kernels
+
+KERNELS = Path(kernels.__file__).parent
+print((KERNELS / "primes_cy_plain.pyx").read_text(encoding="utf-8"))
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Компилятор переводит каждую операцию в вызов Python API:
+# сложение, остаток, сравнение работают с объектами. Поэтому выигрыш около x2.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Что видит компилятор
+# `cython -a` показывает, какие строки C обращаются к Python API.
+# Чем желтее строка, тем больше таких обращений.
+#
+# ![Cython без типов](img/cython_plain_annotate.png)
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Cython с C-типами
+# Добавляем `cdef`: переменные становятся 64-битными целыми C, `bint` хранит
+# логическое значение.
+# Аргумент `long long n` тоже получает C-тип.
+
+# %% slideshow={"slide_type": "fragment"}
+print((KERNELS / "primes_cy_typed.pyx").read_text(encoding="utf-8"))
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Алгоритм не изменился. Изменились только типы: цикл теперь работает с числами C,
+# а не с объектами.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Тот же отчёт для версии с типами
+# ![Cython с типами](img/cython_typed_annotate.png)
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# На скриншоте остаются подсвеченными только сигнатура и return: конвертация
+# аргумента и результата один раз на вызов.
+
+# %% [markdown] slideshow={"slide_type": "notes"}
+# Сравните два скриншота. В версии без типов жёлтым окрашено почти всё тело цикла:
+# каждая операция обращается к Python API. В версии с типами остаются две строки:
+# сигнатура функции и return. Они выполняются один раз на вызов, а не на каждой
+# итерации.
+# Поэтому и разница в скорости получилась такой большой.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Cython: результаты
+# Замерено заранее. База для ускорения: `trial_python` из `results/primes_*.json`.
+
+# %% slideshow={"slide_type": "fragment"}
+from python_lecture.bench.harness import load_latest
+
+cy_rows = load_latest("cython")["rows"]
+base = {
+    r["n"]: r["median"]
+    for r in load_latest("primes")["rows"]
+    if r["variant"] == "trial_python"
+}
+
+print(f"{'вариант':<11}{'N':>12}{'медиана, с':>12}{'ускорение':>12}{'верно':>8}")
+for r in cy_rows:
+    speedup = f"×{base[r['n']] / r['median']:.1f}" if r["n"] in base else "—"
+    print(
+        f"{r['variant']:<11}{r['n']:>12,}{r['median']:>12.3f}{speedup:>12}"
+        f"{str(r['correct']):>8}",
+    )
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Numba или Cython?
+# | | Numba | Cython |
+# |---|---|---|
+# | Когда компилируется | при первом вызове (JIT) | заранее, при сборке (AOT) |
+# | Что нужно | декоратор | `.pyx`, C-компилятор, шаг сборки |
+# | Какой Python поддерживается | подмножество (nopython) | почти весь Python |
+# | Типы | выводятся автоматически | задаются вручную через `cdef` |
+# | Отладка | ошибки типов видны при компиляции | понятный C-код и `cython -a` |
+#
+# Для быстрого эксперимента в скрипте удобнее Numba. Для библиотеки и интеграции с C
+# удобнее Cython.
+
+# %% [markdown] slideshow={"slide_type": "notes"}
+# Не обещайте конкретных коэффициентов до показа: сверьте формулировки с таблицей.
+# Если версия без типов ускорилась заметно, объясните, что дало ускорение: вызовы
+# Python API
+# заменились на более быстрые, но всё равно остались объектами.
+
 # %% [markdown] slideshow={"slide_type": "notes"}
 # Решето на Python уже выполняет основную работу в C: срезы bytearray и подсчёт.
 # Python-цикл идёт только до √N. Numba ускоряет остальное, поэтому выигрыш скромный.

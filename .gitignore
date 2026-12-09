@@ -10,3 +10,8 @@ wheels/
 .venv/
 .ipynb_checkpoints/
 slides/lecture.ipynb
+
+# Cython
+*.so
+src/python_lecture/kernels/*.c
+src/python_lecture/kernels/*.html

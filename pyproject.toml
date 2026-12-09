@@ -29,4 +29,5 @@ dev = [
     "jupytext>=1.19.7",
     "matplotlib>=3.11.2",
     "nbconvert>=7.17.2",
+    "setuptools>=84.2.1",
 ]
