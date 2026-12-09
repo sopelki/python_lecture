@@ -1,6 +1,45 @@
+# ---
+# jupyter:
+#   jupytext:
+#     text_representation:
+#       extension: .py
+#       format_name: percent
+#   kernelspec:
+#     display_name: Python 3.13 (lecture)
+#     language: python
+#     name: lecture-py313
+# ---
+
+# %% slideshow={"slide_type": "skip"} jupyter={"source_hidden": true}
+from IPython.display import HTML, display
+
+display(
+    HTML(
+        """
+        <style id="lecture-fonts">
+          body {
+            --jp-content-font-family: "Noto Sans", sans-serif;
+            --jp-ui-font-family: "Noto Sans", sans-serif;
+            --jp-code-font-family: "JetBrains Mono", monospace;
+          }
+          .jp-RenderedMarkdown, .jp-RenderedMarkdown p, .jp-RenderedMarkdown li,
+          .jp-RenderedMarkdown h1, .jp-RenderedMarkdown h2, .jp-RenderedMarkdown h3,
+          .reveal, .reveal p, .reveal li, .reveal h1, .reveal h2, .reveal h3 {
+            font-family: "Noto Sans", sans-serif !important;
+          }
+          .jp-RenderedMarkdown code, .jp-RenderedMarkdown pre,
+          .jp-InputArea .cm-editor, .jp-InputArea .cm-editor *,
+          .jp-OutputArea-output pre, .reveal code, .reveal pre {
+            font-family: "JetBrains Mono", monospace !important;
+          }
+        </style>
+        """,
+    ),
+)
+
 # %% [markdown] slideshow={"slide_type": "slide"}
-# # Почему Python медленный
-# ## Ускоряем Python: от цикла до компиляции
+# # Ускоряем Python
+# ## От цикла до компиляции
 
 # %% [markdown] slideshow={"slide_type": "slide"}
 # ## План лекции
@@ -22,64 +61,6 @@ from python_lecture.bench.harness import machine_info
 
 machine_info()
 
-# %% [markdown] slideshow={"slide_type": "slide"}
-# ## Задача: оценить π
-# Бросаем точки в квадрат $[0,1]^2$. Доля попаданий в четверть круга радиуса 1 ≈
-# $\pi/4$.
-#
-# $$\pi \approx \frac{4 \cdot \text{попаданий}}{N}$$
-
-# %% [markdown] slideshow={"slide_type": "slide"}
-# ## Точность и количество точек
-# Ошибка убывает как $1/\sqrt{N}$.
-# Чтобы уменьшить её в 10 раз, нужно в 100 раз больше точек.
-
-# %% [markdown] slideshow={"slide_type": "notes"}
-# Отсюда вывод: N приходится брать большим, поэтому скорость цикла важна.
-
-# %% [markdown] slideshow={"slide_type": "slide"}
-# ## Результаты замеров
-# Замерено заранее на ноутбуке, данные из `results/`.
-
-# %% [markdown] slideshow={"slide_type": "slide"}
-# ## Что получилось при N = 10⁸
-# - наивный цикл: 8.2 с
-# - `sum` с генератором: 12.6 с. **Медленнее цикла**: синтаксический сахар не ускоряет
-# - NumPy: 1.6 с, ×5 к циклу
-# - NumPy по чанкам: 0.45 с, ×18 к циклу
-
-# %% [markdown] slideshow={"slide_type": "fragment"}
-# Чанки помогают не только памяти: массивы по 8 МБ помещаются в кеш процессора.
-
-# %% slideshow={"slide_type": "fragment"}
-from python_lecture.bench.harness import load_latest
-
-data = load_latest("montecarlo")
-print(f"{'вариант':<15}{'N':>12}{'медиана, с':>12}{'статус':>14}")
-for r in data["rows"]:
-    t = f"{r['median']:.3f}" if r["status"] == "ok" else "—"
-    print(f"{r['variant']:<15}{r['n']:>12,}{t:>12}{r['status']:>14}")
-
-# %% [markdown] slideshow={"slide_type": "slide"}
-# ## Почему NumPy падает
-# Пик памяти `pi_numpy` ≈ 32 байта на точку: четыре массива `float64` (`x`, `y`,
-# `x*x`, `y*y`).
-# При $N = 10^8$ это ≈ 3.2 ГБ, при $N = 2 \cdot 10^8$ ≈ 6.4 ГБ.
-
-# %% [markdown] slideshow={"slide_type": "fragment"}
-# Блок `chunked` держит куски по $10^6$ точек, около 32 МБ, и память не зависит от $N$.
-
-# %% slideshow={"slide_type": "fragment"}
-import json
-from python_lecture.bench.harness import RESULTS
-
-runs = [json.loads(p.read_text(encoding="utf-8"))
-    for p in sorted(RESULTS.glob("memory_*.json"))]
-
-print(f"{'вариант':<9}{'N':>13}{'лимит, ГБ':>11}{'статус':>14}{'время, с':>10}")
-for r in runs:
-    t = f"{r['elapsed']:.2f}" if r["status"] == "ok" else "—"
-    print(f"{r['variant']:<9}{r['n']:>13,}{r['limit_gb']:>11}{r['status']:>14}{t:>10}")
 # %% [markdown] slideshow={"slide_type": "slide"}
 # ## Почему Python медленный
 # Три причины, которые видны в любой операции:
@@ -103,7 +84,7 @@ dis.dis(add)
 
 # %% [markdown] slideshow={"slide_type": "fragment"}
 # Загрузить `a`, загрузить `b`, выполнить сложение, вернуть результат.
-# Сложение не "одна инструкция процессора": внутри проверяются типы операндов,
+# Сложение — не «одна инструкция процессора»: внутри проверяются типы операндов,
 # и для `int` вызывается отдельная функция.
 
 # %% [markdown] slideshow={"slide_type": "slide"}
@@ -152,9 +133,196 @@ print(type(x).__name__)
 # %% [markdown] slideshow={"slide_type": "slide"}
 # ## Что уже делают современные версии
 # - **Python 3.11+**: адаптивный интерпретатор специализирует часто выполняемый
-# байт-код,
-#   если типы стабильны. Это ускорение, но не компиляция в машинный код.
+#   байт-код, если типы стабильны. Это ускорение, но не компиляция в машинный код.
 # - **Python 3.13**: экспериментальный JIT, по умолчанию выключен.
 #
 # Эти изменения сокращают разрыв, но не отменяют перечисленное выше.
 # Дальше посмотрим, что дают сторонние инструменты.
+
+# %% [markdown] slideshow={"slide_type": "notes"}
+# Честно сказать, что 3.11 уже ускорил цикл, и это не повод отказаться от тезиса.
+# Цифры из блока Монте-Карло замерены на 3.13, сравнивать с 3.11 не будем.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Задача: оценить π
+# Бросаем точки в квадрат $[0,1]^2$. Доля попаданий в четверть круга радиуса 1 ≈
+# $\pi/4$.
+#
+# $$\pi \approx \frac{4 \cdot \text{попаданий}}{N}$$
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Точность и количество точек
+# Ошибка убывает как $1/\sqrt{N}$.
+# Чтобы уменьшить её в 10 раз, нужно в 100 раз больше точек.
+
+# %% [markdown] slideshow={"slide_type": "notes"}
+# Отсюда вывод: N приходится брать большим, поэтому скорость цикла важна.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Результаты замеров
+# Замерено заранее.
+
+# %% slideshow={"slide_type": "fragment"}
+from python_lecture.bench.harness import load_latest
+
+data = load_latest("montecarlo")
+print(f"{'вариант':<15}{'N':>12}{'медиана, с':>12}{'статус':>14}")
+for r in data["rows"]:
+    t = f"{r['median']:.3f}" if r["status"] == "ok" else "—"
+    print(f"{r['variant']:<15}{r['n']:>12,}{t:>12}{r['status']:>14}")
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Что получилось при N = 10⁸
+# - наивный цикл: 8.2 с
+# - `sum` с генератором: 12.6 с. **Медленнее цикла**: выразительный код не ускоряет
+# - NumPy: 1.6 с, ×5 к циклу
+# - NumPy по чанкам: 0.45 с, ×18 к циклу
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Чанки помогают не только памяти: массивы по 8 МБ помещаются в кеш процессора.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Почему NumPy падает
+# Пик памяти `pi_numpy` ≈ 32 байта на точку: четыре массива `float64` (`x`, `y`,
+# `x*x`, `y*y`).
+# При $N = 10^8$ это ≈ 3.2 ГБ, при $N = 2 \cdot 10^8$ ≈ 6.4 ГБ.
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Вариант `chunked` держит куски по $10^6$ точек, около 32 МБ, и память не зависит от
+# $N$.
+
+# %% slideshow={"slide_type": "fragment"}
+import json
+
+from python_lecture.bench.harness import RESULTS
+
+runs = [json.loads(p.read_text(encoding="utf-8")) for p in
+    sorted(RESULTS.glob("memory_*.json"))]
+
+print(f"{'вариант':<9}{'N':>13}{'лимит, ГБ':>11}{'статус':>14}{'время, с':>10}")
+for r in runs:
+    t = f"{r['elapsed']:.2f}" if r["status"] == "ok" else "—"
+    print(f"{r['variant']:<9}{r['n']:>13,}{r['limit_gb']:>11}{r['status']:>14}{t:>10}")
+
+# %% [markdown] slideshow={"slide_type": "notes"}
+# Если в таблице нет строки numpy с N = 2·10⁸, запустите memory_demo заранее.
+# Без неё история падения показана не полностью.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Простые числа и Numba
+# Задача: посчитать $\pi(N)$, количество простых чисел не больше $N$.
+#
+# Решаем её двумя алгоритмами и двумя способами исполнения.
+# Сравниваем так, чтобы было видно, что дало ускорение.
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Эталон для проверки: $\pi(10^6) = 78\,498$, $\pi(10^7) = 664\,579$, $\pi(10^8) =
+# 5\,761\,455$.
+# Быстрая неправильная реализация в таблицу не попадает.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Пробное деление
+# Для каждого $k$ перебираем делители до $\sqrt{k}$. Два вложенных цикла.
+
+# %% slideshow={"slide_type": "fragment"}
+import inspect
+
+from python_lecture.kernels import primes as P
+
+print(inspect.getsource(P.count_trial))
+
+# %% [markdown] slideshow={"slide_type": "notes"}
+# Для простых $k$ перебор идёт до $\sqrt{k}$. В сумме получается порядка $N^{3/2} /
+# \ln N$.
+# Поэтому при росте N в 10 раз время растёт примерно в 28–30 раз.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Пробное деление: Python и Numba
+# Замерено заранее.
+
+# %% slideshow={"slide_type": "fragment"}
+data = load_latest("primes")
+
+
+def print_table(rows, variants=None):
+    base = {r["n"]: r["median"] for r in rows if r["variant"] == "trial_python"}
+    print(f"{'вариант':<14}{'N':>12}{'медиана, с':>12}{'ускорение':>12}{'верно':>8}")
+    for r in rows:
+        if variants and r["variant"] not in variants:
+            continue
+        speedup = f"×{base[r['n']] / r['median']:.0f}" if r["n"] in base else "—"
+        print(
+            f"{r['variant']:<14}{r['n']:>12,}{r['median']:>12.3f}{speedup:>12}"
+            f"{str(r['correct']):>8}",
+        )
+
+
+print_table(data["rows"], variants={"trial_python", "trial_numba"})
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Как работает Numba
+# Numba не интерпретирует функцию, а компилирует её при первом вызове:
+#
+# ```text
+# Python-функция
+#   → байт-код (тот же, что видит dis)
+#   → Numba IR: граф операций
+#   → вывод типов по типам аргументов (n: int64)
+#   → LLVM IR (через llvmlite)
+#   → машинный код, кешируется под эту сигнатуру
+# ```
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Первый вызов платит за компиляцию. Дальше функция работает как машинный код.
+# `cache=True` сохраняет результат на диск, поэтому повторный запуск быстрее.
+
+# %% slideshow={"slide_type": "fragment"}
+for name, seconds in data["compile_s"].items():
+    print(f"компиляция {name:<14} {seconds * 1000:7.0f} мс")
+
+# %% [markdown] slideshow={"slide_type": "notes"}
+# Numba работает не со всем Python, а с подмножеством в режиме nopython.
+# Списки объектов, словари и строки либо не поддерживаются, либо медленные.
+# Поэтому Numba хорошо подходит для числовых циклов с массивами и скалярами.
+# Если время компиляции в таблице около нуля, кеш сработал: замер стоит повторить
+# после удаления `__pycache__`.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Numba: тот же код с декоратором
+# ```python
+# count_trial_nb = numba.njit(cache=True)(count_trial)
+# ```
+# Тело функции не меняется. Поменялось только то, как Python её исполняет.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Другой алгоритм: решето Эратосфена
+# Вычёркиваем составные числа, начиная с каждого простого $p \le \sqrt{N}$.
+# Сложность около $N \log\log N$ вместо $N^{3/2}$.
+
+# %% slideshow={"slide_type": "fragment"}
+print(inspect.getsource(P.count_sieve))
+
+# %% [markdown] slideshow={"slide_type": "fragment"}
+# Numba-версия этого алгоритма переписана на `np.ndarray`: срезы `bytearray`
+# в nopython-режиме не поддерживаются.
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Результаты
+# Ускорение считаем относительно `trial_python` при том же N.
+
+# %% slideshow={"slide_type": "fragment"}
+print_table(data["rows"])
+
+# %% [markdown] slideshow={"slide_type": "slide"}
+# ## Язык или алгоритм?
+# При $N = 10^7$:
+# - тот же алгоритм на Numba: `trial_python` → `trial_numba`, **≈ ×44**
+# - другой алгоритм на Python: `trial_python` → `sieve_python`, **≈ ×5500**
+# - Numba поверх решета: `sieve_python` → `sieve_numba`, **≈ ×1.6**
+
+# %% [markdown] slideshow={"slide_type": "notes"}
+# Решето на Python уже выполняет основную работу в C: срезы bytearray и подсчёт.
+# Python-цикл идёт только до √N. Numba ускоряет остальное, поэтому выигрыш скромный.
+# Вывод: выбор алгоритма важнее выбора языка, а компилировать стоит горячий цикл.
+# Сравнивать одинаковые алгоритмы честнее: иначе ускорение приписываем языку,
+# хотя часть его дал алгоритм.
